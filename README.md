@@ -1,8 +1,16 @@
 # Credit Risk Analysis — Análise de Risco de Crédito com Machine Learning
 
+### Python · scikit-learn · XGBoost · LightGBM · SHAP · Dash · OpenLineage
+
+[![ci](https://github.com/Yuri-Fernando/RiskCredit/actions/workflows/ci.yml/badge.svg)](https://github.com/Yuri-Fernando/RiskCredit/actions/workflows/ci.yml)
+![Testes](https://img.shields.io/badge/testes-40%20passando-0a8a0a)
+![Gini champion](https://img.shields.io/badge/Gini%20champion-0%2C560-2a78d6)
+![Risk tier](https://img.shields.io/badge/risk%20tier-HIGH-c8742a)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-3.1.0-4a5563) ![Licença](https://img.shields.io/badge/licen%C3%A7a-n%C3%A3o%20definida-4a5563)
+
 ## Status
 
-🟢 **Concluído — Projeto de portfólio / Machine Learning aplicado** · 🆕 **v3 (set/2026): Credit Risk Analytics & Portfolio Strategy** — ver [o que há de novo](#-v3--credit-risk-analytics--portfolio-strategy-setembro2026)
+🟢 **Concluído — v3.1.0 · Projeto de portfólio / Machine Learning aplicado** · 🆕 **v3 (set/2026): Credit Risk Analytics & Portfolio Strategy** — ver [o que há de novo](#-v3--credit-risk-analytics--portfolio-strategy-setembro2026) · 🆕 **v3.1 (out/2026): governança de modelo** — ver [governança](#-v31--governança-de-modelo-responsible-ai-outubro2026)
 
 Pipeline completo de **Machine Learning aplicado à predição de inadimplência em cartões de crédito**, desenvolvido com foco em rigor metodológico, validação estatística, calibração de probabilidades e interpretabilidade dos modelos.
 
@@ -10,13 +18,40 @@ O projeto utiliza o dataset público **UCI Credit Card Default — Taiwan** e pe
 
 ---
 
-## Versões
+## 🕓 Histórico e Mudanças
 
 | Versão | Foco | Onde |
 |---|---|---|
-| **v3.0.2 (set/2026) — nova** | Credit Risk Analytics & Portfolio Strategy (modelo → decisão) | `src/`, `run_pipeline_v3.py`, `reports/v3/`, `artifacts/champion/` |
+| **v3.1.0 (out/2026) — nova** | Governança de modelo: cards, viés, risco, aprovação, lineage | `src/governance/`, `governance/`, `configs/governance.yaml` |
+| v3.0.2 (set/2026) | Credit Risk Analytics & Portfolio Strategy (modelo → decisão) | `src/`, `run_pipeline_v3.py`, `reports/v3/`, `artifacts/champion/` |
 | v2 | Pipeline de ML em notebook (seções "Visão Geral" a "10. Dashboard") | `riskcredit_v2.ipynb` |
 | v1 | Notebook exploratório original | `riskcredit.ipynb` |
+
+Histórico completo e versionado em [CHANGELOG.md](CHANGELOG.md); estado de cada item planejado em [ROADMAP.md](ROADMAP.md).
+
+## 🌱 Como nasceu
+
+1. **v1** — notebook exploratório sobre o dataset público UCI Credit Card Default (Taiwan).
+2. **v2** — pipeline de ML completo em notebook: EDA, engenharia de atributos, comparação de modelos, otimização, validação cruzada, testes estatísticos, calibração, SHAP e dashboard. Continua intacto.
+3. **v3** — a pergunta mudou de "qual modelo classifica melhor" para **modelo → decisão**: o score vira política de aprovação, precificação, limite, cobrança e monitoramento. Código novo, em módulos testados; atributos demográficos saíram das features e passaram a ser usados só na auditoria de equidade.
+4. **v3.1** — a auditoria de equidade da v3 achou um grupo com AIR abaixo de 0,80. Em vez de esconder o achado, a v3.1 lê as evidências já geradas e produz um dossiê de governança (model card, data card, avaliação de risco, aprovação e lineage), mantendo o achado como **aberto**.
+
+## 📊 Resultados
+
+Todos os números da v3/v3.1 vêm de `python run_pipeline_v3.py` (`reports/v3/`, `artifacts/champion/`) e da suíte de testes; a v2 vem do notebook. Detalhe, tabelas completas e limites em cada seção abaixo.
+
+| Resultado | Valor | Onde |
+|---|---|---|
+| v2 — melhor modelo (LightGBM) | ROC AUC 0,7645 · K-Fold AUC 0,7770 ± 0,0099 | `riskcredit_v2.ipynb` |
+| v3 — champion XGBoost (teste, 9.000 contas) | AUC 0,780 · Gini 0,560 · KS 0,426 · ECE 0,014 | Champion × Challenger |
+| Ganho sobre o scorecard WoE | +0,035 de Gini (regra: ≥ 0,02) | Champion × Challenger |
+| Limiar de máximo lucro (0,12) | aprovação 40,5% · bad rate dos aprovados 7,8% · NT$ +22,7 mi (simulação) | Threshold por custo e lucro |
+| RAROC | 0,43 na carteira aprovada × −0,56 na carteira inteira | Estratégia de carteira |
+| Equidade | AIR idade ≤25 vs 26–35 = 0,563 (IC 95% 0,507–0,631) — abaixo de 0,80 | Equidade |
+| Governança v3.1 | tier **HIGH** → `HUMAN_REVIEW_REQUIRED`; aprovação `PendingManualApproval` | v3.1 — Governança |
+| Testes | **40 passando** (16 da v3 + 24 de governança), Python 3.10 | `pytest tests` |
+
+As premissas econômicas são ilustrativas e os dados são de Taiwan, 2005: nada disto vale para uma carteira real.
 
 ## 🆕 V3 — Credit Risk Analytics & Portfolio Strategy (setembro/2026)
 
@@ -155,6 +190,61 @@ RiskCredit (modelagem, estratégia) → Credit Score AWS (registry, deploy, moni
 
 ---
 
+## 🆕 v3.1 — Governança de modelo (Responsible AI, outubro/2026)
+
+A v3.1 não muda o modelo: **lê as evidências que o pipeline já gera** (`reports/v3/`, `artifacts/champion/`) e
+produz, em `governance/`, o dossiê que um revisor de risco de modelo pediria. É **evidência de apoio** —
+não certifica conformidade com NIST AI RMF, EU AI Act, LGPD ou qualquer norma, e não substitui parecer jurídico.
+
+| Artefato em `governance/` | O que contém | Origem dos números |
+|---|---|---|
+| `model_card.md` | identificação, uso pretendido e fora de escopo, desempenho, equidade, risco, limitações | `metrics.json`, `model_card.json`, `champion_challenger.csv` |
+| `data_card.md` | tamanho, taxa de default, limpeza aplicada, atributos de auditoria, **hash dos dados conferido com o do model card** | `UCI_Credit_Card.csv` |
+| `bias_assessment.json` | AIR (IC 95%), TPR/FPR e calibração por grupo, sinalizadores, achados abertos | `fairness_*.csv` |
+| `risk_assessment.json` | tier LOW/LIMITED/HIGH por regras explicáveis (valor que acionou + arquivo de origem) | todas as acima |
+| `approval_record.json` | dono, dono de negócio, dono técnico, tier, **hash da evidência e da avaliação**, aprovação humana | `configs/governance.yaml` |
+| `monitoring_policy.yaml` | limiares de PSI/CSI, queda de Gini, AIR e ECE, escalonamento, gatilhos de revalidação | `configs/v3.yaml` + política |
+| `lineage/openlineage_events.jsonl` | 7 eventos OpenLineage (bruto → features → treino → modelos → champion → relatórios → export → governança) | hashes SHA-256 e contagens reais |
+
+### Resultado desta execução (artefatos de 29/09/2026)
+
+- **Tier: HIGH → `HUMAN_REVIEW_REQUIRED`.** Motivo: o grupo **idade ≤25** tem AIR **0,563 (IC 95% 0,507–0,631)** contra
+  26–35 (n = 1.160), com o intervalo inteiro abaixo de 0,80 — a regra `FAIR_SIGNIFICANT` impõe piso HIGH. O achado
+  continua **aberto** (`OPEN_INVESTIGATION`): o módulo não esconde nem corrige; a causa (hipótese de proxy) não é testada aqui.
+  Soma de pontos: 4 (equidade 3 + ausência de OOT 1) → LIMITED pela soma; o piso eleva para HIGH.
+- **Aprovação: `PendingManualApproval`.** O pipeline nunca aprova. Para o tier HIGH só é aceito
+  `ApprovedWithConditions` (com condições e comentário) ou `Rejected`.
+- Os choques dos lotes 3–4 são **simulados** e aparecem como capacidade de detecção, sem pontuar risco.
+
+### Uso
+
+```bash
+python -m src.governance generate      # gera governance/ sobre os artefatos existentes
+python run_pipeline_v3.py --governance # pipeline completo + governança (sem a flag: comportamento inalterado)
+python -m src.governance verify        # a aprovação ainda vale para a evidência atual? (StaleApprovalError se não)
+python -m src.governance approve --approver NOME --decision ApprovedWithConditions \
+       --comment "justificativa" --condition "uso restrito a simulação"
+```
+
+- **Aprovação vinculada ao hash:** se qualquer arquivo de evidência mudar (ex.: nova execução do pipeline regrava
+  `champion_challenger.csv`, pois a latência é medida), `verify`/`approve` falham com `StaleApprovalError` e
+  `generate` abre um novo registro pendente; o antigo vai para `governance/history/` (histórico não é apagado).
+- **Artefato ausente → erro tipado** (`MissingArtifactError` lista os arquivos); conteúdo inválido → `InvalidArtifactError`.
+- **Limiares** (AIR 0,80, amostra mínima 200, prazos de revisão 90/180/365 dias) estão em `configs/governance.yaml`;
+  o PSI vem de `configs/v3.yaml`. São decisões de política do projeto, não valores regulatórios.
+
+### Limites (leia antes de citar)
+
+- `approver` é texto livre: **sem autenticação nem assinatura digital**.
+- `monitoring_policy.yaml` é **proposta**: nenhum sistema em execução a aplica; os lotes de monitoramento são simulados.
+- Lineage é **reconstruído dos artefatos** (modo `reconstructed_from_artifacts`); eventos das etapas do pipeline usam o
+  `created_at` do model card. Há validação estrutural local dos RunEvents; **o envio a Marquez/OpenLineage
+  (`--emit-lineage URL`) existe mas não foi testado contra servidor real (NOT_RUN)**. Os facets customizados não têm JSON Schema publicado.
+- O mapeamento para NIST/EU AI Act/LGPD/DAMA é documental (`risk_assessment.json → framework_mapping`).
+- Dados de Taiwan/2005 e premissas ilustrativas: nada disto vale para uma carteira real.
+
+---
+
 ## V2 — Visão Geral
 
 | Campo             | Detalhe                                                         |
@@ -177,9 +267,11 @@ Além da previsão, a solução investiga quais características mais contribuem
 
 ---
 
-## Pipeline
+## ⚙️ Funcionamento — pipeline da v2
 
-```text id="n4wy6r"
+O fluxo da v3/v3.1 (módulos `src/`, contrato `artifacts/champion/` e `governance/`) está em [Arquitetura](#arquitetura).
+
+```text
 Dataset
    ↓
 EDA
@@ -412,6 +504,8 @@ Permite inserir características de um cliente e obter uma estimativa de risco u
 ├── reports/v3/                      # 🆕 v3 — resultados do run (CSV, figuras, summary.json)
 ├── artifacts/champion/              # 🆕 v3 — contrato para o repositório AWS
 ├── tests/test_v3.py                 # 🆕 v3 — 16 testes
+├── src/governance/ · governance/    # 🆕 v3.1 — módulo e dossiê de governança (configs/governance.yaml)
+├── tests/test_governance.py         # 🆕 v3.1 — 24 testes
 ├── CHANGELOG.md · ROADMAP.md        # 🆕 histórico e escopo
 ├── riskcredit_v2.ipynb
 ├── generate_notebook.py
@@ -458,7 +552,8 @@ pip install numpy pandas matplotlib seaborn scikit-learn xgboost lightgbm shap d
 ```bash
 pip install -r requirements.txt
 python run_pipeline_v3.py                  # ~45 s → reports/v3/ e artifacts/champion/
-python -m pytest -q tests                  # 16 testes
+python -m pytest -q tests                  # 40 testes (16 v3 + 24 governança)
+python run_pipeline_v3.py --governance     # opcional: + governance/ (model/data card, viés, risco, lineage)
 python dashboards/executive_dashboard.py   # http://127.0.0.1:8050
 ```
 
@@ -554,7 +649,13 @@ As variáveis incluem informações relacionadas a:
 
 ---
 
-## Melhorias Futuras
+## 🔮 Próximos Passos
+
+**Concluídos nas versões 3 e 3.1:** ✅ monitoramento de drift · ✅ expansão da análise de fairness e bias · ✅ governança de modelo (cards, risco, aprovação) · ✅ lineage OpenLineage reconstruído dos artefatos.
+
+**Dependem de terceiros ou de outros dados:** validação *out-of-time* real (exige dataset com safras — o UCI não tem data de originação); envio do lineage a um servidor Marquez/OpenLineage real (`--emit-lineage` existe, **NOT_RUN**); autenticação e assinatura do aprovador (hoje texto livre).
+
+**Próximos passos técnicos:**
 
 * Avaliação em outros datasets de risco de crédito;
 * Validação temporal e *out-of-time testing*;
@@ -572,11 +673,49 @@ As variáveis incluem informações relacionadas a:
 
 ## Status do Projeto
 
-🟢 **Concluído**
+🟢 **Concluído — v3.1.0**
 
 O pipeline principal, experimentos, avaliação estatística, análise de interpretabilidade, geração de resultados e dashboard foram implementados e documentados.
 
 O repositório permanece disponível para reprodução dos experimentos e futuras extensões relacionadas a **Machine Learning, Explainable AI, Credit Risk e MLOps**.
+
+---
+
+## Arquitetura
+
+Fluxo da v3/v3.1: `UCI_Credit_Card.csv` → `src/data` (limpeza, features) → `src/models` (scorecard WoE e challengers) →
+champion/challenger → threshold, segmentação, estratégia, stress, monitoramento e equidade → `artifacts/champion/`
+(contrato para o repositório AWS) → `src/governance` (cards, viés, risco, aprovação, lineage) → `governance/`.
+A árvore de arquivos está em [Estrutura do Projeto](#estrutura-do-projeto).
+
+## Roadmap
+
+Estado de cada item (feito, parcial, planejado) em [ROADMAP.md](ROADMAP.md); histórico de versões em [CHANGELOG.md](CHANGELOG.md).
+
+## 📚 Documentação
+
+| Documento | Conteúdo |
+|---|---|
+| [CHANGELOG.md](CHANGELOG.md) | versões e mudanças (v2 → v3.1.0) |
+| [ROADMAP.md](ROADMAP.md) | estado de cada item: feito, parcial, planejado |
+| `configs/v3.yaml` · `configs/governance.yaml` | parâmetros do pipeline e limiares de política de governança |
+| `reports/v3/` | relatórios e `summary.json` gerados por `run_pipeline_v3.py` |
+| `artifacts/champion/` | contrato do champion consumido pelo repositório AWS |
+| `governance/` | model card, data card, avaliação de viés e risco, aprovação, política de monitoramento e lineage |
+| `tests/` | `test_v3.py` (16) e `test_governance.py` (24) |
+
+## 🔗 Projetos Relacionados
+
+| Projeto | Relação |
+|---|---|
+| [Credit-Score-Predictor---AWS-Streamlit](https://github.com/Yuri-Fernando/Credit-Score-Predictor---AWS-Streamlit) | consome `artifacts/champion/` (registry, deploy local-first e monitoramento); lê o `risk_tier` de `governance/risk_assessment.json` |
+| [IFRS17_Risk](https://github.com/Yuri-Fernando/IFRS17_Risk) | camada regulatória: PD/LGD/EAD, ECL IFRS 9, survival |
+| [AegisLLM](https://github.com/Yuri-Fernando/AegisLLM) | contraparte de governança para IA generativa (inventário, impact assessment, aprovação, lineage) |
+
+## Licença
+
+Este repositório ainda **não tem arquivo de licença**: até o autor escolher uma, aplicam-se os direitos autorais padrão
+(todos os direitos reservados). O dataset UCI Credit Card Default segue as condições de uso do repositório UCI.
 
 ---
 

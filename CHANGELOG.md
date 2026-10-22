@@ -2,6 +2,27 @@
 
 Documento mestre de histórico. Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/) + SemVer.
 
+## [3.1.0] — 2026-10-20 — Governança de modelo (Responsible AI)
+
+Origem: plano de evolução do portfólio (governança de IA e linhagem de dados).
+
+### Added
+- `src/governance/`: lê as evidências reais (`reports/v3/`, `artifacts/champion/`) e gera `governance/`:
+  `model_card.md`, `data_card.md` (com conferência do hash dos dados contra o model card), `bias_assessment.json`,
+  `risk_assessment.json` (tier LOW/LIMITED/HIGH determinístico, regras explicáveis e pisos), `approval_record.json`,
+  `monitoring_policy.yaml` (proposta) e `lineage/openlineage_events.jsonl` (7 RunEvents OpenLineage, validados
+  estruturalmente).
+- Aprovação humana vinculada ao SHA-256 da evidência e da avaliação (`StaleApprovalError` se algo mudar; registro
+  anterior arquivado em `governance/history/`); `ApprovedWithConditions` obrigatório para tier HIGH.
+- CLI `python -m src.governance {generate,verify,approve}` e flag opcional `python run_pipeline_v3.py --governance`
+  (sem a flag o pipeline se comporta como antes).
+- `configs/governance.yaml` (limiares e responsáveis) e `tests/test_governance.py` (24 testes).
+- Achado registrado, não corrigido: grupo idade ≤25 com AIR 0,563 (IC 95% 0,507–0,631) mantém o tier em HIGH.
+
+### Notes
+- A versão gravada em `summary.json` pelo pipeline continua `3.0.0` (o pipeline não mudou).
+- Envio de lineage a Marquez (`--emit-lineage`) implementado, **não testado** contra servidor real.
+
 ## [3.0.2] — 2026-09-28
 
 ### Fixed

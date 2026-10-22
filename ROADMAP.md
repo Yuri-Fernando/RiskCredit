@@ -19,3 +19,9 @@ Legenda: ✅ feito na v3 · 🟡 parcial · ⏳ planejado
 | Séries temporais de delinquency/vintage | ⏳ | no IFRS17_Risk (vintage/migração); UCI não tem safra |
 | Pipeline RiskCredit → Model Registry → AWS → Monitoring | 🟡 | contrato de artefatos pronto; registry local no repo AWS; deploy real pausado por custo |
 | ECL consumindo os mesmos scores/model versions | ⏳ | P2 do plano |
+| Governança de modelo: cards, viés, tier de risco, aprovação vinculada a hash, política de monitoramento | ✅ | v3.1; evidência de apoio, não certificação |
+| Lineage OpenLineage (RunEvents reconstruídos dos artefatos) | ✅ | validação estrutural local |
+| Lineage enviado a Marquez/OpenMetadata/DataHub reais | ⏳ | `--emit-lineage` existe, NOT_RUN |
+| Autenticação/assinatura do aprovador (hoje texto livre) | ⏳ | fora do escopo de PoC |
+| Resolver o achado de equidade idade ≤25 (AIR 0,563): testar proxy, políticas alternativas | ⏳ | decisão de política; tier segue HIGH até lá |
+| Monitoramento aplicando `monitoring_policy.yaml` em dados reais de produção | ⏳ | depende de deploy (ver repo AWS) |
