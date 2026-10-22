@@ -1,0 +1,256 @@
+{
+  "schema_version": "bias-assessment/1.0",
+  "model": "riskcredit-pd-12m",
+  "model_version": "v3-20260929",
+  "method": "razão de impacto adverso (AIR) sobre taxa de aprovação no limiar de lucro do champion; IC 95% por bootstrap (src/fairness/audit.py)",
+  "policy": {
+    "air_threshold": 0.8,
+    "min_group_size": 200,
+    "calibration_gap_pp_max": 5.0
+  },
+  "protected_attributes_in_model": false,
+  "attributes": {
+    "age_band": {
+      "reference_group": "26–35",
+      "groups": [
+        {
+          "group": "26–35",
+          "n": 3821,
+          "is_reference": true,
+          "approval_rate": 0.445433132687778,
+          "air": 1.0,
+          "air_ci": [
+            1.0,
+            1.0
+          ],
+          "tpr_bad_rejected": 0.8538251366120219,
+          "fpr_good_rejected": 0.4836516672062156,
+          "mean_pd": 0.2047886401414871,
+          "observed_bad_rate": 0.1915728866788798,
+          "calibration_gap_pp": 1.3215753462607256,
+          "flags": []
+        },
+        {
+          "group": "36–45",
+          "n": 2566,
+          "is_reference": false,
+          "approval_rate": 0.436477007014809,
+          "air": 0.9798934452429996,
+          "air_ci": [
+            0.928339765602209,
+            1.032178042166277
+          ],
+          "tpr_bad_rejected": 0.8397212543554007,
+          "fpr_good_rejected": 0.4839357429718876,
+          "mean_pd": 0.209197923541069,
+          "observed_bad_rate": 0.2236944660950896,
+          "calibration_gap_pp": -1.4496542554020608,
+          "flags": []
+        },
+        {
+          "group": "46–60",
+          "n": 1359,
+          "is_reference": false,
+          "approval_rate": 0.3642384105960264,
+          "air": 0.8177173718492462,
+          "air_ci": [
+            0.7575670632678602,
+            0.8800639859907561
+          ],
+          "tpr_bad_rejected": 0.8543417366946778,
+          "fpr_good_rejected": 0.5578842315369261,
+          "mean_pd": 0.2353830486536026,
+          "observed_bad_rate": 0.2626931567328918,
+          "calibration_gap_pp": -2.731010807928924,
+          "flags": []
+        },
+        {
+          "group": ">60",
+          "n": 94,
+          "is_reference": false,
+          "approval_rate": 0.3829787234042553,
+          "air": 0.8597894842113158,
+          "air_ci": [
+            0.6384401641884492,
+            1.1138003117837674
+          ],
+          "tpr_bad_rejected": 0.8148148148148148,
+          "fpr_good_rejected": 0.5373134328358209,
+          "mean_pd": 0.2389790713787078,
+          "observed_bad_rate": 0.2872340425531915,
+          "calibration_gap_pp": -4.8254971174483625,
+          "flags": [
+            "LOW_SAMPLE"
+          ]
+        },
+        {
+          "group": "≤25",
+          "n": 1160,
+          "is_reference": false,
+          "approval_rate": 0.2508620689655172,
+          "air": 0.5631868187527858,
+          "air_ci": [
+            0.5068326147994388,
+            0.6312994521387185
+          ],
+          "tpr_bad_rejected": 0.9102990033222592,
+          "fpr_good_rejected": 0.6926658905704307,
+          "mean_pd": 0.2731010317802429,
+          "observed_bad_rate": 0.2594827586206896,
+          "calibration_gap_pp": 1.3618273159553274,
+          "flags": [
+            "AIR_BELOW_THRESHOLD_SIGNIFICANT"
+          ]
+        }
+      ],
+      "min_air": 0.5631868187527858,
+      "fpr_gap_pp": 20.9,
+      "tpr_gap_pp": 9.55
+    },
+    "education": {
+      "reference_group": "universidade",
+      "groups": [
+        {
+          "group": "ensino médio",
+          "n": 1477,
+          "is_reference": false,
+          "approval_rate": 0.3331076506431956,
+          "air": 0.8842838771344036,
+          "air_ci": [
+            0.8086342728418551,
+            0.9658945452939884
+          ],
+          "tpr_bad_rejected": 0.8636363636363636,
+          "fpr_good_rejected": 0.600181323662738,
+          "mean_pd": 0.248017206788063,
+          "observed_bad_rate": 0.2532159783344617,
+          "calibration_gap_pp": -0.5198771546398695,
+          "flags": []
+        },
+        {
+          "group": "outros",
+          "n": 120,
+          "is_reference": false,
+          "approval_rate": 0.5416666666666666,
+          "air": 1.4379348513598986,
+          "air_ci": [
+            1.1757352507101628,
+            1.6992713827768626
+          ],
+          "tpr_bad_rejected": 0.5,
+          "fpr_good_rejected": 0.4553571428571428,
+          "mean_pd": 0.1530885696411132,
+          "observed_bad_rate": 0.0666666666666666,
+          "calibration_gap_pp": 8.642190297444662,
+          "flags": [
+            "LOW_SAMPLE",
+            "CALIBRATION_GAP_ABOVE_LIMIT"
+          ]
+        },
+        {
+          "group": "pós-graduação",
+          "n": 3206,
+          "is_reference": false,
+          "approval_rate": 0.4697442295695571,
+          "air": 1.2470060287814235,
+          "air_ci": [
+            1.1843961091580908,
+            1.3127950938296258
+          ],
+          "tpr_bad_rejected": 0.8230383973288815,
+          "fpr_good_rejected": 0.4629842731108554,
+          "mean_pd": 0.1908177882432937,
+          "observed_bad_rate": 0.1868371802869619,
+          "calibration_gap_pp": 0.3980607956331816,
+          "flags": []
+        },
+        {
+          "group": "universidade",
+          "n": 4197,
+          "is_reference": true,
+          "approval_rate": 0.3766976411722659,
+          "air": 1.0,
+          "air_ci": [
+            1.0,
+            1.0
+          ],
+          "tpr_bad_rejected": 0.8792079207920792,
+          "fpr_good_rejected": 0.5422026984625039,
+          "mean_pd": 0.2339747697114944,
+          "observed_bad_rate": 0.2406480819633071,
+          "calibration_gap_pp": -0.6673312251812669,
+          "flags": []
+        }
+      ],
+      "min_air": 0.8842838771344036,
+      "fpr_gap_pp": 14.48,
+      "tpr_gap_pp": 37.92
+    },
+    "sex": {
+      "reference_group": "feminino",
+      "groups": [
+        {
+          "group": "feminino",
+          "n": 5437,
+          "is_reference": true,
+          "approval_rate": 0.4162221813500092,
+          "air": 1.0,
+          "air_ci": [
+            1.0,
+            1.0
+          ],
+          "tpr_bad_rejected": 0.8553900087642419,
+          "fpr_good_rejected": 0.5116387337057728,
+          "mean_pd": 0.214796245098114,
+          "observed_bad_rate": 0.209858377781865,
+          "calibration_gap_pp": 0.4937867316249011,
+          "flags": []
+        },
+        {
+          "group": "masculino",
+          "n": 3563,
+          "is_reference": false,
+          "approval_rate": 0.3875947235475723,
+          "air": 0.9312207299726692,
+          "air_ci": [
+            0.8842237163702708,
+            0.975920449049472
+          ],
+          "tpr_bad_rejected": 0.8611764705882353,
+          "fpr_good_rejected": 0.5344636933284187,
+          "mean_pd": 0.2275046110153198,
+          "observed_bad_rate": 0.2385630087005332,
+          "calibration_gap_pp": -1.105839768521344,
+          "flags": []
+        }
+      ],
+      "min_air": 0.9312207299726692,
+      "fpr_gap_pp": 2.28,
+      "tpr_gap_pp": 0.58
+    }
+  },
+  "open_findings": [
+    {
+      "attribute": "age_band",
+      "group": "≤25",
+      "reference": "26–35",
+      "n": 1160,
+      "air": 0.5631868187527858,
+      "air_ci": [
+        0.5068326147994388,
+        0.6312994521387185
+      ],
+      "severity": "significant",
+      "statement": "AIR 0.563 (IC 95% 0.507–0.631) abaixo de 0.80 para '≤25' vs '26–35' (n=1160)",
+      "status": "OPEN_INVESTIGATION"
+    }
+  ],
+  "status": "OPEN_INVESTIGATION",
+  "caveats": [
+    "A auditoria cobre sexo, idade (faixas) e escolaridade; estado civil não é auditado aqui.",
+    "Atributos protegidos ficam fora das features, mas o resultado mostra disparidade — o README registra a hipótese de proxy (limite menor, histórico curto, mais atrasos); a causa NÃO é testada neste módulo.",
+    "Nenhum ajuste de limiar por grupo foi aplicado; a decisão cabe à revisão de política.",
+    "Dataset de Taiwan/2005: AIR descreve este conjunto, não uma carteira brasileira atual."
+  ],
+  "generated_at": "2026-10-20T20:48:18+00:00"
+}

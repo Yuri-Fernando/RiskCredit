@@ -1,0 +1,38 @@
+{
+  "schema_version": "approval-record/1.0",
+  "model_name": "riskcredit-pd-12m",
+  "model_version": "v3-20260929",
+  "champion": "xgboost",
+  "artifact_sha256": "0af2121c241ae8587f3c5960da54daf5914680e9a1a78c6f7bb836b84d99a597",
+  "owner": "Yuri Fernando Dubbern (autor)",
+  "business_owner": "não aplicável — projeto de portfólio, sem área de negócio",
+  "technical_owner": "Yuri Fernando Dubbern (autor)",
+  "risk_tier": "HIGH",
+  "decision_recommended": "HUMAN_REVIEW_REQUIRED",
+  "approval_status": "PendingManualApproval",
+  "approval_date": null,
+  "approver": null,
+  "comment": null,
+  "conditions": [],
+  "review_interval_days": 90,
+  "review_due_date": null,
+  "binding": {
+    "evidence_digest": "8ecb6619da5cb11b26e00b0a8ce0ba7f711b139e84851edb0dfdf7e8fe8d85c7",
+    "assessment_digest": "d440c238db52042a0769a2d8624ecc3140457ea68f6b3197624858c8a5e3ae4c",
+    "evidence_files": {
+      "artifacts/champion/feature_schema.json": "abc007de982caaa93e96848edde7e574d2d8e57d9281cb68a6a255ebca898c11",
+      "artifacts/champion/metrics.json": "93ba4a8d1a8ae561183bff9be228330b89b64bddd4512b338fbcb7ce501a5e89",
+      "artifacts/champion/model_card.json": "a520b79e98460e1ad946cca6c8a6ca9f474695a6948c91112cfde132cc3a9281",
+      "artifacts/champion/reference_profile.json": "3b68066259dc945799e207608833e1fc87a04a77710ece6edaeaa8506079bc19",
+      "reports/v3/champion_challenger.csv": "7e6b945d9162d9aacd91109b68b48ecae97ff16d1de19e0e5f3a058ed9fdfa9d",
+      "reports/v3/fairness_age_band.csv": "6c676f5d69d625cc8c0e9ec3f14eb910746b21cf1a4277d179cea0cc90e77417",
+      "reports/v3/fairness_education.csv": "c622103bb18169ca99d82782d73dea665477eceac6da68fad945d74322a6a45a",
+      "reports/v3/fairness_sex.csv": "e8f7e630c9d3460a08f49f7a71bea8573b3ef5b55c75715e070cdbbbd191a402",
+      "reports/v3/monitoring_batches.csv": "22bfa55c8a6bf6fda80eae020abff917a8cf53336c54de8195c541dc66d2153f",
+      "reports/v3/monitoring_features.csv": "6d710a478696647024b9dacd0342286bc31e6e5bbfcf9e1bd21f53dc3699dfec"
+    }
+  },
+  "generated_at": "2026-10-20T20:48:18+00:00",
+  "supersedes": null,
+  "note": "registro de apoio sem autenticação; o pipeline nunca aprova por conta própria"
+}

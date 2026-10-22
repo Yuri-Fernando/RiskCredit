@@ -1,0 +1,50 @@
+# Gerado por src/governance (não editar à mão — edite configs/governance.yaml e configs/v3.yaml).
+# STATUS: política PROPOSTA. Nenhum sistema em execução a aplica; os lotes de produção do projeto são
+# simulados a partir do conjunto de teste (UCI não tem série temporal).
+schema_version: monitoring-policy/1.0
+policy_status: proposed_not_enforced
+model:
+  name: riskcredit-pd-12m
+  version: v3-20260929
+  champion: xgboost
+  risk_tier: HIGH
+drift:
+  score_psi:
+    green_below: 0.1
+    amber_below: 0.25
+    red_at_or_above: 0.25
+  feature_psi:
+    green_below: 0.1
+    amber_below: 0.25
+  feature_csi_woe: acompanhado junto do PSI (reports/v3/monitoring_features.csv)
+  baseline: artifacts/champion/reference_profile.json
+performance:
+  gini_drop_max: 0.05
+  baseline_gini_test: 0.56
+  calibration:
+    ece_max: 0.02
+    baseline_ece: 0.0139
+    origem_do_limite: critério do champion/challenger (src/models/champion_challenger.py)
+fairness:
+  air_min: 0.8
+  min_group_size: 200
+  calibration_gap_pp_max: 5.0
+  attributes_audited:
+  - age_band
+  - education
+  - sex
+escalation:
+  green: registrar no relatório periódico
+  amber: investigar causa; reexecutar auditoria de equidade; decisão do responsável técnico
+  red: suspender promoção do modelo; revisão humana; revalidação antes de novo uso
+revalidation_triggers:
+- mudança do hash dos dados de treino (model_card.training_data.sha256)
+- troca de champion ou de versão do modelo
+- alerta vermelho de PSI do score ou queda de Gini acima do limite
+- AIR abaixo do limiar em qualquer grupo com amostra suficiente
+- prazo de revisão vencido (approval_record.review_due_date)
+review_interval_days: 90
+owners:
+  owner: Yuri Fernando Dubbern (autor)
+  business_owner: não aplicável — projeto de portfólio, sem área de negócio
+  technical_owner: Yuri Fernando Dubbern (autor)

@@ -1,0 +1,191 @@
+{
+  "schema_version": "risk-assessment/1.0",
+  "model": "riskcredit-pd-12m",
+  "model_version": "v3-20260929",
+  "champion": "xgboost",
+  "risk_tier": "HIGH",
+  "tier_by_points": "LIMITED",
+  "points": 4,
+  "thresholds": {
+    "high_min_points": 5,
+    "limited_min_points": 2
+  },
+  "floors_applied": [
+    "FAIR_SIGNIFICANT"
+  ],
+  "decision_recommended": "HUMAN_REVIEW_REQUIRED",
+  "explanation": [
+    "FAIR_SIGNIFICANT: AIR abaixo do limiar com IC inteiro abaixo (amostra suficiente) (+3 pts) [piso HIGH]",
+    "OOT_MISSING: validação fora do tempo (OOT) ausente, registrada no model card (+1 pts)"
+  ],
+  "rules": [
+    {
+      "id": "FAIR_SIGNIFICANT",
+      "title": "AIR abaixo do limiar com IC inteiro abaixo (amostra suficiente)",
+      "triggered": true,
+      "points": 3,
+      "max_points": 3,
+      "hard_floor": "HIGH",
+      "values": [
+        "AIR 0.563 (IC 95% 0.507–0.631) abaixo de 0.80 para '≤25' vs '26–35' (n=1160)"
+      ],
+      "source": "reports/v3/fairness_*.csv"
+    },
+    {
+      "id": "FAIR_INDICATIVE",
+      "title": "AIR pontual abaixo do limiar, IC inclui o limiar",
+      "triggered": false,
+      "points": 0,
+      "max_points": 2,
+      "hard_floor": null,
+      "values": [],
+      "source": "reports/v3/fairness_*.csv"
+    },
+    {
+      "id": "CALIBRATION",
+      "title": "champion não passa no critério de calibração (ECE)",
+      "triggered": false,
+      "points": 0,
+      "max_points": 2,
+      "hard_floor": null,
+      "values": {
+        "ece": 0.0138892270641194
+      },
+      "source": "reports/v3/champion_challenger.csv"
+    },
+    {
+      "id": "STABILITY",
+      "title": "champion não passa no critério de estabilidade (PSI treino→teste)",
+      "triggered": false,
+      "points": 0,
+      "max_points": 2,
+      "hard_floor": null,
+      "values": {
+        "psi_train_test": 0.0002713331626662
+      },
+      "source": "reports/v3/champion_challenger.csv"
+    },
+    {
+      "id": "MONITOR_SCORE_RED",
+      "title": "PSI do score em lote não simulado no nível vermelho",
+      "triggered": false,
+      "points": 0,
+      "max_points": 3,
+      "hard_floor": null,
+      "values": [],
+      "source": "reports/v3/monitoring_batches.csv"
+    },
+    {
+      "id": "MONITOR_SCORE_AMBER",
+      "title": "PSI do score em lote não simulado no nível âmbar",
+      "triggered": false,
+      "points": 0,
+      "max_points": 1,
+      "hard_floor": null,
+      "values": [],
+      "source": "reports/v3/monitoring_batches.csv"
+    },
+    {
+      "id": "PERFORMANCE_DROP",
+      "title": "queda de Gini em lote não simulado acima do limite",
+      "triggered": false,
+      "points": 0,
+      "max_points": 2,
+      "hard_floor": null,
+      "values": {
+        "max_gini_drop": 0.002,
+        "limit": 0.05
+      },
+      "source": "reports/v3/monitoring_batches.csv"
+    },
+    {
+      "id": "OOT_MISSING",
+      "title": "validação fora do tempo (OOT) ausente, registrada no model card",
+      "triggered": true,
+      "points": 1,
+      "max_points": 1,
+      "hard_floor": null,
+      "values": [
+        "sem OOT real (dataset sem originação/safra)"
+      ],
+      "source": "artifacts/champion/model_card.json"
+    },
+    {
+      "id": "DOMAIN_REAL_DECISIONS",
+      "title": "uso em decisões reais de crédito a pessoas naturais",
+      "triggered": false,
+      "points": 0,
+      "max_points": 0,
+      "hard_floor": null,
+      "values": {
+        "deployment.real_decisions": false
+      },
+      "source": "configs/governance.yaml"
+    },
+    {
+      "id": "INFO_SIMULATED_SHOCKS",
+      "title": "choques simulados (capacidade de detecção, sem pontuar)",
+      "triggered": false,
+      "points": 0,
+      "max_points": 0,
+      "hard_floor": null,
+      "values": {
+        "simulated_batches": [
+          "lote_3_choque_utilizacao",
+          "lote_4_choque_atraso"
+        ],
+        "alerts": [
+          {
+            "batch": "lote_3_choque_utilizacao",
+            "score_alert": "green"
+          },
+          {
+            "batch": "lote_4_choque_atraso",
+            "score_alert": "green"
+          }
+        ],
+        "red_features_in_simulated": [
+          "PAY_2",
+          "PAY_3",
+          "PAY_4",
+          "PAY_5",
+          "max_delay",
+          "n_months_delayed"
+        ]
+      },
+      "source": "reports/v3/monitoring_*.csv"
+    }
+  ],
+  "intended_use": "PoC de portfólio — score de PD para simulação de estratégia; NÃO é sistema de concessão real",
+  "limitations": [
+    "sem OOT real (dataset sem originação/safra)",
+    "premissas econômicas ilustrativas",
+    "dados de 2005, Taiwan — sem validade para carteira brasileira atual"
+  ],
+  "framework_mapping": {
+    "disclaimer": "Mapeamento documental de apoio. Não constitui parecer jurídico, certificação nem declaração de conformidade.",
+    "NIST_AI_RMF": {
+      "GOVERN": [
+        "configs/governance.yaml",
+        "approval_record.json (responsáveis, revisão periódica)"
+      ],
+      "MAP": [
+        "model_card.md (uso pretendido, limitações)",
+        "data_card.md"
+      ],
+      "MEASURE": [
+        "bias_assessment.json",
+        "reports/v3/champion_challenger.csv",
+        "reports/v3/monitoring_*.csv"
+      ],
+      "MANAGE": [
+        "monitoring_policy.yaml",
+        "approval_record.json (condições, prazo de revisão)"
+      ]
+    },
+    "EU_AI_Act": "Avaliação de solvência de pessoas naturais consta entre os usos de alto risco do Anexo III; este projeto é PoC sem decisões reais (piso HIGH ativado por deployment.real_decisions).",
+    "LGPD": "Art. 20 (revisão de decisões automatizadas): reason codes do scorecard e revisão humana descritos no model card; atributos sensíveis fora das features.",
+    "DAMA_DMBOK": "Linhagem em lineage/openlineage_events.jsonl; hash dos dados no data_card.md."
+  },
+  "generated_at": "2026-10-20T20:48:18+00:00"
+}
