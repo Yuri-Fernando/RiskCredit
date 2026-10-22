@@ -1,0 +1,36 @@
+# RiskCredit v3.1 — política de governança (apoio à avaliação de risco de modelo).
+# Limiares são DECISÕES DE POLÍTICA do projeto (não calibrados com órgão regulador nem com instituição real).
+# Os limiares de PSI (verde/âmbar) vêm de configs/v3.yaml → monitoring.thresholds (fonte única).
+# Calibração e estabilidade do champion usam os flags passes_calibration/passes_stability já gerados
+# pelo champion/challenger (ECE ≤ 0,02 e PSI treino→teste < 0,10), sem duplicar o limite aqui.
+
+fairness:
+  air_threshold: 0.80          # regra dos 4/5 (adverse impact ratio)
+  min_group_size: 200          # abaixo disso a métrica do grupo é só indicativa
+  calibration_gap_pp_max: 5.0  # |PD média − taxa observada| por grupo, em pontos percentuais
+
+monitoring:
+  gini_drop_max: 0.05          # queda de Gini do lote vs. teste que dispara revisão
+  # lotes cujo nome contém um destes marcadores são choques SIMULADOS (demonstração dos alertas);
+  # não contam pontos de risco, só aparecem como capacidade de detecção verificada
+  simulated_batch_markers: [choque]
+
+validation:
+  require_oot: true            # limitação "sem OOT" registrada no model card pontua risco
+
+deployment:
+  real_decisions: false        # true → piso HIGH (crédito a pessoas naturais é domínio sensível)
+
+risk_tiers:
+  high_min_points: 5
+  limited_min_points: 2
+
+review_interval_days:          # prazo de revisão contado da data de aprovação
+  HIGH: 90
+  LIMITED: 180
+  LOW: 365
+
+ownership:
+  owner: "Yuri Fernando Dubbern (autor)"
+  business_owner: "não aplicável — projeto de portfólio, sem área de negócio"
+  technical_owner: "Yuri Fernando Dubbern (autor)"

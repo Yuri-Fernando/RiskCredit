@@ -2,6 +2,7 @@
 """RiskCredit V3 — Credit Risk Analytics & Portfolio Strategy.
 
     python run_pipeline_v3.py            # executa tudo → reports/v3/ e artifacts/champion/
+    python run_pipeline_v3.py --governance   # + governance/ (model/data card, viés, risco, aprovação, lineage)
 
 Fluxo: dados → features → scorecard WoE/IV → champion/challenger → robustez de
 defasagem → threshold por custo/lucro → segmentação → estratégia (EL, capital,
@@ -65,7 +66,7 @@ def _book(econ: pd.DataFrame, y: np.ndarray, thr: float) -> dict:
             "observed_bad_rate": float(y.mean())}
 
 
-def main() -> dict:
+def main(governance: bool = False) -> dict:
     t0 = time.perf_counter()
     cfg = yaml.safe_load((ROOT / "configs" / "v3.yaml").read_text(encoding="utf-8"))
     (OUT / "figures").mkdir(parents=True, exist_ok=True)
@@ -241,8 +242,19 @@ def main() -> dict:
     (OUT / "summary.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False, default=float),
                                       encoding="utf-8")
     print(f"[10/10] concluído em {summary['elapsed_seconds']}s → {OUT}")
+    if governance:
+        from src.governance.run import generate
+        g = generate(ROOT)
+        print(f"[governança] tier={g['risk_tier']} · viés={g['bias_status']} · aprovação={g['approval_status']} "
+              f"({g['approval_record']}) · lineage={g['lineage_events']} eventos → {g['governance_dir']}")
+        summary["governance"] = g
     return summary
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    ap = argparse.ArgumentParser(description="RiskCredit V3 — pipeline completo")
+    ap.add_argument("--governance", action="store_true",
+                    help="após o pipeline, gera governance/ (padrão: desligado, comportamento anterior preservado)")
+    main(governance=ap.parse_args().governance)
