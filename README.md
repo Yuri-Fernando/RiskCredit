@@ -803,4 +803,4 @@ Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 ## Licença
 
-Sem licença definida no repositório; todos os direitos reservados ao autor. O dataset UCI Credit Card Default segue as condições de uso do repositório UCI.
+MIT — ver [LICENSE](LICENSE).
