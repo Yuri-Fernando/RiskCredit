@@ -116,30 +116,22 @@ A árvore de arquivos está em [Estrutura do Projeto](#estrutura-do-projeto).
 
 O fluxo da v3/v3.1 (módulos `src/`, contrato `artifacts/champion/` e `governance/`) está em [Arquitetura](#arquitetura).
 
-```text
-Dataset
-   ↓
-EDA
-   ↓
-Feature Engineering
-   ↓
-Train / Validation
-   ↓
-Model Comparison
-   ↓
-Hyperparameter Optimization
-   ↓
-Stratified K-Fold
-   ↓
-Statistical Tests
-   ↓
-Probability Calibration
-   ↓
-Explainability / SHAP
-   ↓
-Individual Risk Analysis
-   ↓
-Interactive Dashboard
+```mermaid
+flowchart TB
+    subgraph prep["Dados"]
+        direction LR
+        a["Dataset"] --> b["EDA"] --> c["Feature Engineering"] --> d["Train / Validation"]
+    end
+    subgraph mod["Modelagem"]
+        direction LR
+        e["Model Comparison"] --> f["Hyperparameter Optimization"] --> g["Stratified K-Fold"] --> h["Statistical Tests"]
+    end
+    subgraph uso["Explicação e uso"]
+        direction LR
+        i["Probability Calibration"] --> j["Explainability / SHAP"] --> k["Individual Risk Analysis"] --> l["Interactive Dashboard"]
+    end
+    d --> e
+    h --> i
 ```
 
 ---
@@ -498,8 +490,10 @@ excluídos), `metrics.json`, `reference_profile.json` (distribuições de treino
 `golden_samples.json` (25 entradas brutas + PD esperada, usadas como teste de contrato no repositório AWS). A camada regulatória (PD/LGD/EAD, ECL IFRS 9, survival) está no
 [IFRS17_Risk](https://github.com/Yuri-Fernando/IFRS17_Risk).
 
-```text
-RiskCredit (modelagem, estratégia) → Credit Score AWS (registry, deploy, monitoramento) → IFRS17_Risk (ECL, stress, capital)
+```mermaid
+flowchart LR
+    rc["RiskCredit<br/>(modelagem, estratégia)"] --> aws["Credit Score AWS<br/>(registry, deploy, monitoramento)"]
+    aws --> ifrs["IFRS17_Risk<br/>(ECL, stress, capital)"]
 ```
 
 ---
@@ -564,14 +558,14 @@ python -m src.governance approve --approver NOME --decision ApprovedWithConditio
 Figuras geradas pelo próprio repositório: a v2 em `outputs/images/` (notebook) e a v3 em `reports/v3/figures/` (`run_pipeline_v3.py`). O relatório completo da v2 está em [outputs/relatorio_final.pdf](outputs/relatorio_final.pdf).
 
 <p align="center">
-  <a href="reports/v3/figures/threshold_curves.png"><img src="reports/v3/figures/threshold_curves.png" width="420" alt="Curvas de threshold por custo e lucro"></a>
-  <a href="reports/v3/figures/raroc_by_band.png"><img src="reports/v3/figures/raroc_by_band.png" width="420" alt="RAROC por faixa de PD"></a>
+  <a href="reports/v3/figures/threshold_curves.png"><img src="reports/v3/figures/threshold_curves.png" width="49%" alt="Curvas de threshold por custo e lucro"></a>
+  <a href="reports/v3/figures/raroc_by_band.png"><img src="reports/v3/figures/raroc_by_band.png" width="49%" alt="RAROC por faixa de PD"></a>
   <br><sub>v3 — curvas de custo/lucro por limiar de PD e RAROC por faixa (premissas ilustrativas)</sub>
 </p>
 
 <p align="center">
-  <a href="outputs/images/07_roc_pr_curves.png"><img src="outputs/images/07_roc_pr_curves.png" width="420" alt="Curvas ROC e PR da v2"></a>
-  <a href="outputs/images/15_shap_beeswarm.png"><img src="outputs/images/15_shap_beeswarm.png" width="420" alt="SHAP beeswarm da v2"></a>
+  <a href="outputs/images/07_roc_pr_curves.png"><img src="outputs/images/07_roc_pr_curves.png" width="49%" alt="Curvas ROC e PR da v2"></a>
+  <a href="outputs/images/15_shap_beeswarm.png"><img src="outputs/images/15_shap_beeswarm.png" width="49%" alt="SHAP beeswarm da v2"></a>
   <br><sub>v2 — curvas ROC/PR dos modelos comparados e SHAP beeswarm</sub>
 </p>
 
@@ -588,12 +582,10 @@ Figuras geradas pelo próprio repositório: a v2 em `outputs/images/` (notebook)
 
 ## 🔭 Visão de Longo Prazo
 
-```text
-RiskCredit (modelagem, estratégia)
-   ↓
-Credit Score AWS (registry, deploy, monitoramento)
-   ↓
-IFRS17_Risk (ECL, stress, capital)
+```mermaid
+flowchart LR
+    rc["RiskCredit<br/>(modelagem, estratégia)"] --> aws["Credit Score AWS<br/>(registry, deploy, monitoramento)"]
+    aws --> ifrs["IFRS17_Risk<br/>(ECL, stress, capital)"]
 ```
 
 Itens de longo prazo ainda abertos (OOT real, validação externa, lineage em servidor real) estão no [ROADMAP.md](ROADMAP.md).
