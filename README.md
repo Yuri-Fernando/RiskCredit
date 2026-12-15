@@ -687,17 +687,16 @@ jupyter notebook riskcredit_v2.ipynb
 
 ## 📁 Estrutura do repositório
 
-```text id="w7d3h8"
-.
+```text
+RiskCredit/
 ├── run_pipeline_v3.py               # 🆕 v3 — orquestração
 ├── configs/v3.yaml                  # 🆕 v3 — premissas
-├── src/                             # 🆕 v3 — data · features · models · segmentation · validation
-│                                    #          monitoring · fairness · stress · strategy · export
+├── src/                             # 🆕 v3 — dados, modelos, validação, fairness, stress
 ├── dashboards/executive_dashboard.py  # 🆕 v3 — Dash (6 páginas)
-├── reports/v3/                      # 🆕 v3 — resultados do run (CSV, figuras, summary.json)
+├── reports/v3/                      # 🆕 v3 — CSV, figuras, summary.json
 ├── artifacts/champion/              # 🆕 v3 — contrato para o repositório AWS
 ├── tests/test_v3.py                 # 🆕 v3 — 16 testes
-├── src/governance/ · governance/    # 🆕 v3.1 — módulo e dossiê de governança (configs/governance.yaml)
+├── src/governance/ · governance/    # 🆕 v3.1 — módulo e dossiê de governança
 ├── tests/test_governance.py         # 🆕 v3.1 — 24 testes
 ├── CHANGELOG.md · ROADMAP.md        # 🆕 histórico e escopo
 ├── riskcredit_v2.ipynb
