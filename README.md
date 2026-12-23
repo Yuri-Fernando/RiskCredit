@@ -688,22 +688,22 @@ jupyter notebook riskcredit_v2.ipynb
 
 ```text
 RiskCredit/
-├── src/                    # dados, features, modelos, validação, fairness, stress, governança
-├── run_pipeline_v3.py      # orquestração da v3
-├── configs/                # v3.yaml: premissas
-├── governance/             # dossiê de governança da v3.1 e lineage/
-├── artifacts/champion/     # contrato consumido pelo repositório AWS
-├── dashboards/             # executive_dashboard.py: Dash (6 páginas)
-├── reports/v3/             # CSV, figuras e summary.json
-├── tests/                  # test_v3.py (16 testes) e test_governance.py (24)
+├── src/                     # dados, features, modelos, validação, fairness, stress, governança
+├── run_pipeline_v3.py       # orquestração da v3
+├── configs/                 # v3.yaml: premissas
+├── governance/              # dossiê de governança da v3.1 e lineage/
+├── artifacts/champion/      # contrato consumido pelo repositório AWS
+├── dashboards/              # executive_dashboard.py: Dash (6 páginas)
+├── reports/v3/              # CSV, figuras e summary.json
+├── tests/                   # test_v3.py (16 testes) e test_governance.py (24)
 ├── outputs/
-│   ├── relatorio_final.pdf # relatório da v2
-│   ├── images/             # gráficos da v2
-│   └── data/               # tabelas de modelos, k-fold, calibração e testes estatísticos
+│   ├── relatorio_final.pdf  # relatório da v2
+│   ├── images/              # gráficos da v2
+│   └── data/                # tabelas de modelos, k-fold, calibração e testes estatísticos
 ├── riskcredit.ipynb · riskcredit_v2.ipynb  # notebooks das versões anteriores
-├── generate_notebook.py    # gerador do notebook
-├── UCI_Credit_Card.csv     # dataset público UCI
-├── .github/workflows/      # CI
+├── generate_notebook.py     # gerador do notebook
+├── UCI_Credit_Card.csv      # dataset público UCI
+├── .github/workflows/       # CI
 └── requirements.txt · CHANGELOG.md · ROADMAP.md · LICENSE · README.md
 ```
 
