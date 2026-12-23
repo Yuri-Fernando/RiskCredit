@@ -130,8 +130,7 @@ flowchart TB
         direction LR
         i["Probability Calibration"] --> j["Explainability / SHAP"] --> k["Individual Risk Analysis"] --> l["Interactive Dashboard"]
     end
-    d --> e
-    h --> i
+    prep --> mod --> uso
 ```
 
 ---
@@ -689,41 +688,26 @@ jupyter notebook riskcredit_v2.ipynb
 
 ```text
 RiskCredit/
-├── run_pipeline_v3.py               # 🆕 v3 — orquestração
-├── configs/v3.yaml                  # 🆕 v3 — premissas
-├── src/                             # 🆕 v3 — dados, modelos, validação, fairness, stress
-├── dashboards/executive_dashboard.py  # 🆕 v3 — Dash (6 páginas)
-├── reports/v3/                      # 🆕 v3 — CSV, figuras, summary.json
-├── artifacts/champion/              # 🆕 v3 — contrato para o repositório AWS
-├── tests/test_v3.py                 # 🆕 v3 — 16 testes
-├── src/governance/ · governance/    # 🆕 v3.1 — módulo e dossiê de governança
-├── tests/test_governance.py         # 🆕 v3.1 — 24 testes
-├── CHANGELOG.md · ROADMAP.md        # 🆕 histórico e escopo
-├── riskcredit_v2.ipynb
-├── generate_notebook.py
-├── UCI_Credit_Card.csv
-│
+├── src/                    # dados, features, modelos, validação, fairness, stress, governança
+├── run_pipeline_v3.py      # orquestração da v3
+├── configs/                # v3.yaml: premissas
+├── governance/             # dossiê de governança da v3.1 e lineage/
+├── artifacts/champion/     # contrato consumido pelo repositório AWS
+├── dashboards/             # executive_dashboard.py: Dash (6 páginas)
+├── reports/v3/             # CSV, figuras e summary.json
+├── tests/                  # test_v3.py (16 testes) e test_governance.py (24)
 ├── outputs/
-│   ├── relatorio_final.pdf
-│   │
-│   ├── images/
-│   │   ├── 01_distribuicao_target.png
-│   │   ├── 02_correlacao_heatmap.png
-│   │   ├── ...
-│   │   └── 18_resumo_final_performance.png
-│   │
-│   └── data/
-│       ├── tabela_modelos.csv
-│       ├── tabela_kfold.csv
-│       ├── tabela_calibracao.csv
-│       ├── tabela_interpretabilidade.csv
-│       ├── tabela_ttest.csv
-│       ├── tabela_mcnemar.csv
-│       ├── tabela_otimizacao.csv
-│       └── conclusoes_questoes_pesquisa.csv
-│
-└── README.md
+│   ├── relatorio_final.pdf # relatório da v2
+│   ├── images/             # gráficos da v2
+│   └── data/               # tabelas de modelos, k-fold, calibração e testes estatísticos
+├── riskcredit.ipynb · riskcredit_v2.ipynb  # notebooks das versões anteriores
+├── generate_notebook.py    # gerador do notebook
+├── UCI_Credit_Card.csv     # dataset público UCI
+├── .github/workflows/      # CI
+└── requirements.txt · CHANGELOG.md · ROADMAP.md · LICENSE · README.md
 ```
+
+Não versionado (ver [`.gitignore`](.gitignore)): vídeos (`*.mp4`), caches Python e checkpoints de notebook.
 
 ---
 
